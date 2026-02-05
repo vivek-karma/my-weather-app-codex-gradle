@@ -5,9 +5,11 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.Random;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
+@ConditionalOnProperty(name = "app.weather.provider", havingValue = "mock")
 public class MockWeatherProviderClient implements WeatherProviderClient {
     @Override
     public ProviderDailyWeather fetchDailyWeather(Region region, LocalDate date) {

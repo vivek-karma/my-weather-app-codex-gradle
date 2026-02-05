@@ -11,5 +11,30 @@ services:
     volumes:
       - weather_pg_data:/var/lib/postgresql/data
 
+  backend:
+    build:
+      context: ./backend
+    container_name: weather_backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/weather_app
+      SPRING_DATASOURCE_USERNAME: weather
+      SPRING_DATASOURCE_PASSWORD: weather
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-change-me}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: weather_frontend
+    environment:
+      NEXT_PUBLIC_API_BASE: http://backend:8080
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+
 volumes:
   weather_pg_data:
