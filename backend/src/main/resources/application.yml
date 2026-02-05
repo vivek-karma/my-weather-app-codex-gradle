@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/weather_app}
+    username: ${SPRING_DATASOURCE_USERNAME:weather}
+    password: ${SPRING_DATASOURCE_PASSWORD:weather}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+app:
+  weather:
+    provider: placeholder
+    base-url: https://api.example.com
+    api-key: change-me
